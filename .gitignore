@@ -1,0 +1,31 @@
+# Large raw data (download via run_day1.py)
+data/raw/tcga/
+data/raw/gencode/
+
+# Processed parquets - regeneratable from scripts
+data/processed/*.parquet
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Temp / one-off scripts
+fix_psi_alignment.py
+fetch_psi.py
+
+# Windows junk
+~$*
+Thumbs.db
+desktop.ini
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# VS Code
+.vscode/

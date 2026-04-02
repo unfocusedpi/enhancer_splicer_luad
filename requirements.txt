@@ -1,0 +1,12 @@
+requests
+pandas
+numpy
+pyranges>=0.0.129
+maxentpy
+pyfaidx
+tqdm
+jupyter
+pyyaml
+pyarrow
+matplotlib
+seaborn

@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(powershell.exe -Command \"Set-Location ''C:\\\\Users\\\\RENTKAR\\\\Desktop\\\\ESMP1''; & ''C:\\\\Users\\\\RENTKAR\\\\AppData\\\\Local\\\\Python\\\\pythoncore-3.14-64\\\\python.exe'' debug_bioframe.py 2>&1\")",
+      "Bash(\"/c/Users/RENTKAR/AppData/Local/Python/bin/python.exe\" -c \"import pandas as pd; psi = pd.read_parquet\\(''data/processed/psi_matrix.parquet''\\); print\\(''PSI index sample \\(first 20\\):''\\); print\\(psi.index[:20].tolist\\(\\)\\); print\\(\\); splice_types = psi.index.str.split\\(''|''\\).str[2].value_counts\\(\\); print\\(''Splice type distribution:''\\); print\\(splice_types\\); print\\(\\); print\\(''Total events:'', len\\(psi\\)\\)\")"
+    ]
+  }
+}

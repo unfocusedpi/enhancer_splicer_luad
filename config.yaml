@@ -1,0 +1,79 @@
+paths:
+  data_dir: data
+  raw_dir: data/raw
+  processed_dir: data/processed
+  tcga_dir: data/raw/tcga
+  encode_dir: data/raw/encode
+  gencode_dir: data/raw/gencode
+
+tcga:
+  cancer_type: LUAD
+  # TCGASpliceSeq MD Anderson — download PSI table manually from:
+  # https://bioinformatics.mdanderson.org/TCGASpliceSeq
+  # Select: Cancer=LUAD, Event Type=All, then export as TSV
+  # Place the downloaded file at data/raw/tcga/LUAD_PSI.txt
+  psi_filename: PSI_download_LUAD.txt
+  min_samples: 50   # Minimum samples with PSI measured to keep an event
+
+encode:
+  base_url: https://www.encodeproject.org
+  cell_line: A549
+  h3k27ac:
+    target: H3K27ac
+    assay: ChIP-seq
+  atac:
+    target: null          # ATAC-seq has no ChIP target; leave null
+    assay: ATAC-seq
+  output_prefix: A549
+
+gencode:
+  release: 44
+  genome: hg38
+  gtf_url: https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_44/gencode.v44.annotation.gtf.gz
+  gtf_filename: gencode.v44.annotation.gtf.gz
+  # hg38 FASTA — download chr-level FASTA from UCSC or NCBI
+  # This is large (~3GB); download separately if needed
+  # Alternative: download per-chromosome FASTA files from UCSC
+  fasta_url: https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz
+  fasta_filename: hg38.fa.gz
+
+mapping:
+  window_kb: 500        # Enhancers within 500kb of gene TSS are linked to that gene
+  chromosomes:          # Autosomes + X only (skip Y, M for MVP)
+    - chr1
+    - chr2
+    - chr3
+    - chr4
+    - chr5
+    - chr6
+    - chr7
+    - chr8
+    - chr9
+    - chr10
+    - chr11
+    - chr12
+    - chr13
+    - chr14
+    - chr15
+    - chr16
+    - chr17
+    - chr18
+    - chr19
+    - chr20
+    - chr21
+    - chr22
+    - chrX
+
+features:
+  splice_site:
+    donor_upstream: 3    # nt upstream of exon end for 5' splice site (total 9-mer: 3+6)
+    donor_downstream: 6  # nt into intron
+    acceptor_upstream: 20  # nt upstream of exon start (total 23-mer)
+    acceptor_downstream: 3 # nt into exon
+
+output:
+  psi_matrix: data/processed/psi_matrix.parquet
+  exon_features: data/processed/exon_features.parquet
+  enhancer_exon_map: data/processed/enhancer_exon_map.parquet
+  feature_matrix: data/processed/feature_matrix.parquet
+  model_metrics: data/processed/model_metrics.json
